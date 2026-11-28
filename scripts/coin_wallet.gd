@@ -1,0 +1,10 @@
+class_name CoinWallet
+extends Node
+
+signal coins_changed(new_amount: int)
+
+var coins: int = 0
+
+func add_coins(amount: int = 1) -> void:
+    coins += amount
+    coins_changed.emit(coins)
